@@ -29,6 +29,15 @@ button {
   min-height: 100vh;
 }
 
+.app-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: #7042d2;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .login-page {
   display: grid;
   min-height: 100vh;

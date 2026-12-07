@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -81,6 +81,7 @@ export default function Signup() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [notice, setNotice] = useState("");
+  const navigate = useNavigate();
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -93,7 +94,12 @@ export default function Signup() {
       return;
     }
 
-    setNotice("Account creation is not connected yet.");
+    localStorage.setItem("geopulse:account", JSON.stringify({
+      fullName: form.get("fullName"),
+      email: form.get("email"),
+    }));
+    setNotice("Account created successfully.");
+    window.setTimeout(() => navigate("/login"), 600);
   }
 
   return (

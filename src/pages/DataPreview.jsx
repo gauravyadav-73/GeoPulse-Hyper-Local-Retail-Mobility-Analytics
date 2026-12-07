@@ -19,12 +19,12 @@ const navigation = [
   { label: "Data Upload", icon: Upload, href: "/data-upload" },
   { label: "Data Preview", icon: FileText, href: "/data-preview", active: true },
   { label: "Data Cleaning", icon: Activity, href: "/data-cleaning" },
-  { label: "Data Validation", icon: ClipboardCheck },
-  { label: "Data Analysis", icon: BarChart3 },
-  { label: "Mobility Analysis", icon: MapPinned },
-  { label: "Retail Insights", icon: ShoppingBag },
-  { label: "Visualizations", icon: ChartPie },
-  { label: "Reports", icon: FileText },
+  { label: "Data Validation", icon: ClipboardCheck, href: "/data-validation" },
+  { label: "Data Analysis", icon: BarChart3, href: "/data-analysis" },
+  { label: "Mobility Analysis", icon: MapPinned, href: "/mobility-analysis" },
+  { label: "Retail Insights", icon: ShoppingBag, href: "/retail-insights" },
+  { label: "Visualizations", icon: ChartPie, href: "/visualizations" },
+  { label: "Reports", icon: FileText, href: "/reports" },
 ];
 
 const previewRows = [

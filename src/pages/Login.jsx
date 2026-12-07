@@ -84,6 +84,9 @@ export default function Login() {
 
   function handleSubmit(event) {
     event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const email = form.get("email");
+    if (email) localStorage.setItem("geopulse:session", JSON.stringify({ email }));
     navigate("/dashboard");
   }
 

@@ -31,10 +31,10 @@ const navigation = [
   { label: "Data Cleaning", icon: Activity, href: "/data-cleaning" },
   { label: "Data Validation", icon: ClipboardCheck },
   { label: "Data Analysis", icon: BarChart3, href: "/data-analysis", active: true },
-  { label: "Mobility Analysis", icon: MapPinned },
-  { label: "Retail Insights", icon: ShoppingBag },
-  { label: "Visualizations", icon: ChartPie },
-  { label: "Reports", icon: FileText },
+  { label: "Mobility Analysis", icon: MapPinned, href: "/mobility-analysis" },
+  { label: "Retail Insights", icon: ShoppingBag, href: "/retail-insights" },
+  { label: "Visualizations", icon: ChartPie, href: "/visualizations" },
+  { label: "Reports", icon: FileText, href: "/reports" },
 ];
 
 const storeData = [

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Activity,
   BarChart3,
@@ -22,12 +22,12 @@ const navigation = [
   { label: "Data Upload", icon: Upload, href: "/data-upload", active: true },
   { label: "Data Preview", icon: FileText, href: "/data-preview" },
   { label: "Data Cleaning", icon: Activity, href: "/data-cleaning" },
-  { label: "Data Validation", icon: ClipboardCheck },
-  { label: "Data Analysis", icon: BarChart3 },
-  { label: "Mobility Analysis", icon: MapPinned },
-  { label: "Retail Insights", icon: ShoppingBag },
-  { label: "Visualizations", icon: ChartPie },
-  { label: "Reports", icon: FileText },
+  { label: "Data Validation", icon: ClipboardCheck, href: "/data-validation" },
+  { label: "Data Analysis", icon: BarChart3, href: "/data-analysis" },
+  { label: "Mobility Analysis", icon: MapPinned, href: "/mobility-analysis" },
+  { label: "Retail Insights", icon: ShoppingBag, href: "/retail-insights" },
+  { label: "Visualizations", icon: ChartPie, href: "/visualizations" },
+  { label: "Reports", icon: FileText, href: "/reports" },
 ];
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
@@ -50,6 +50,7 @@ export default function DataUpload() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [isDragging, setIsDragging] = useState(false);
+  const navigate = useNavigate();
 
   function chooseFile(candidate) {
     if (!candidate) return;
@@ -82,9 +83,22 @@ export default function DataUpload() {
     chooseFile(event.dataTransfer.files?.[0]);
   }
 
-  function handleUpload() {
+  async function handleUpload() {
     if (!file) return;
-    setNotice("Your file is ready, but the upload service is not connected yet.");
+    try {
+      const text = await file.text();
+      localStorage.setItem("geopulse:last-upload", JSON.stringify({
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        uploadedAt: new Date().toISOString(),
+        preview: text.split(/\r?\n/).filter(Boolean).slice(0, 20),
+      }));
+      setNotice("Dataset uploaded and saved for this session.");
+      window.setTimeout(() => navigate("/data-preview"), 500);
+    } catch {
+      setError("The CSV could not be read. Choose the file again.");
+    }
   }
 
   function removeFile() {

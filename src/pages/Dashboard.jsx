@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Activity,
   BarChart3,
@@ -34,16 +35,16 @@ import {
 } from "recharts";
 
 const navigation = [
-  { label: "Dashboard", icon: LayoutDashboard, active: true },
-  { label: "Data Upload", icon: Upload },
-  { label: "Data Preview", icon: Database },
+  { label: "Dashboard", icon: LayoutDashboard, active: true, href: "/dashboard" },
+  { label: "Data Upload", icon: Upload, href: "/data-upload" },
+  { label: "Data Preview", icon: Database, href: "/data-preview" },
   { label: "Data Cleaning", icon: Activity, href: "/data-cleaning" },
-  { label: "Data Validation", icon: ClipboardCheck },
+  { label: "Data Validation", icon: ClipboardCheck, href: "/data-validation" },
   { label: "Data Analysis", icon: BarChart3, href: "/data-analysis" },
-  { label: "Mobility Analysis", icon: MapPinned },
-  { label: "Retail Insights", icon: ShoppingBag },
-  { label: "Visualizations", icon: ChartPie },
-  { label: "Reports", icon: FileText },
+  { label: "Mobility Analysis", icon: MapPinned, href: "/mobility-analysis" },
+  { label: "Retail Insights", icon: ShoppingBag, href: "/retail-insights" },
+  { label: "Visualizations", icon: ChartPie, href: "/visualizations" },
+  { label: "Reports", icon: FileText, href: "/reports" },
 ];
 
 const footfallData = [
@@ -117,6 +118,7 @@ function MetricCard({ metric }) {
 }
 
 function DashboardSidebar({ open, onClose }) {
+  const navigate = useNavigate();
   return (
     <>
       <button
@@ -140,21 +142,10 @@ function DashboardSidebar({ open, onClose }) {
           {navigation.map(({ label, icon: Icon, active, href }) => (
             <a
               aria-current={active ? "page" : undefined}
-              aria-disabled={!active && label !== "Data Upload" && label !== "Data Preview" && label !== "Data Cleaning" && label !== "Data Analysis"}
               className={`dashboard-nav-link${active ? " dashboard-nav-link-active" : ""}`}
-              href={
-                href
-                  || (label === "Dashboard"
-                    ? "/dashboard"
-                    : label === "Data Upload"
-                      ? "/data-upload"
-                      : label === "Data Preview"
-                        ? "/data-preview"
-                        : undefined)
-              }
+              href={href}
               key={label}
-              onClick={active || label === "Data Upload" || label === "Data Preview" || label === "Data Cleaning" || label === "Data Analysis" ? onClose : (event) => event.preventDefault()}
-              tabIndex={active || label === "Data Upload" || label === "Data Preview" || label === "Data Cleaning" || label === "Data Analysis" ? 0 : -1}
+              onClick={onClose}
             >
               <Icon aria-hidden="true" size={17} strokeWidth={2} />
               <span>{label}</span>
@@ -170,7 +161,7 @@ function DashboardSidebar({ open, onClose }) {
               <span>Make every location count.</span>
             </div>
           </div>
-          <button className="sidebar-account" type="button">
+          <button className="sidebar-account" onClick={() => navigate("/profile")} type="button">
             <span className="user-avatar user-avatar-sidebar">SK</span>
             <span className="sidebar-account-copy">
               <strong>Sahana K C</strong>
@@ -186,6 +177,7 @@ function DashboardSidebar({ open, onClose }) {
 
 export default function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div className="dashboard-shell">
@@ -212,7 +204,7 @@ export default function Dashboard() {
               <span className="notification-dot" />
             </button>
             <span aria-hidden="true" className="topbar-divider" />
-            <button className="topbar-profile" type="button">
+            <button className="topbar-profile" onClick={() => navigate("/profile")} type="button">
               <span className="user-avatar">SK</span>
               <span className="topbar-profile-name">Sahana K C</span>
               <ChevronDown aria-hidden="true" size={15} />
