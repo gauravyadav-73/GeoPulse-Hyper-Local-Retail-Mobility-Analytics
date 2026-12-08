@@ -21,6 +21,7 @@ import {
   Upload,
   Users,
 } from "lucide-react";
+import LogoutButton from "../components/LogoutButton.jsx";
 import {
   Area,
   AreaChart,
@@ -169,6 +170,7 @@ function DashboardSidebar({ open, onClose }) {
             </span>
             <ChevronDown aria-hidden="true" size={15} />
           </button>
+          <LogoutButton />
         </div>
       </aside>
     </>

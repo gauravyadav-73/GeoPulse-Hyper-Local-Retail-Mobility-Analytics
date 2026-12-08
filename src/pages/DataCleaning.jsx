@@ -13,6 +13,7 @@ import {
   Upload,
   WandSparkles,
 } from "lucide-react";
+import LogoutButton from "../components/LogoutButton.jsx";
 
 const navigation = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
@@ -92,6 +93,7 @@ export default function DataCleaning() {
         <div className="upload-sidebar-footer">
           <span className="upload-user-avatar">SK</span>
           <span><strong>Sahana K C</strong><small>Administrator</small></span>
+          <LogoutButton />
         </div>
       </aside>
 

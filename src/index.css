@@ -576,12 +576,43 @@ input:focus-visible {
 }
 
 .upload-sidebar-footer {
-  display: flex;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   margin-top: auto;
   padding: 15px 5px 1px;
   border-top: 1px solid rgba(213, 203, 234, 0.13);
+}
+
+.logout-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid rgba(213, 203, 234, 0.16);
+  border-radius: 8px;
+  color: #ded8eb;
+  background: rgba(255, 255, 255, 0.045);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+
+.logout-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.logout-button:focus-visible {
+  outline: 2px solid #b99aff;
+  outline-offset: 2px;
+}
+
+.upload-sidebar-footer .logout-button {
+  grid-column: 1 / -1;
 }
 
 .upload-user-avatar {
@@ -1195,9 +1226,14 @@ input:focus-visible {
   }
 
   .upload-brand-caption,
-  .upload-nav-heading,
-  .upload-sidebar-footer {
+  .upload-nav-heading {
     display: none;
+  }
+
+  .upload-sidebar-footer {
+    grid-template-columns: 30px minmax(0, 1fr);
+    margin-top: 12px;
+    padding: 10px 0 0;
   }
 
   .upload-nav {
@@ -1395,6 +1431,10 @@ input:focus-visible {
   flex-direction: column;
   gap: 14px;
   margin-top: auto;
+}
+
+.sidebar-bottom .logout-button {
+  width: 100%;
 }
 
 .sidebar-help {

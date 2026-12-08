@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   Upload,
 } from "lucide-react";
+import LogoutButton from "../components/LogoutButton.jsx";
 import {
   Bar,
   BarChart,
@@ -136,6 +137,7 @@ export default function DataAnalysis() {
         <div className="upload-sidebar-footer">
           <span className="upload-user-avatar">SK</span>
           <span><strong>Sahana K C</strong><small>Administrator</small></span>
+          <LogoutButton />
         </div>
       </aside>
 
